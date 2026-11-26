@@ -5,8 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from web import *  # noqa: E402,F403
 
-W, H = 1000, 402
-TOP, SH = 30, 314   # stage top and height
+W, H = 1000, 430
+TOP, SH = 30, 342   # stage top and height
 
 # Libraries
 stage(16, TOP, 180, SH, "Libraries", "in Lean")
@@ -23,9 +23,10 @@ text(338, 140, "shared index", size=12.5, font=SANSR)
 database(338, 176)
 path("M355,176 H380")
 steps = ["1. Semantic search", "2. Deduplication", "3. Canonicalization",
-         "4. Harmonization", "5. Refactoring", "6. Proof quality",
-         "7. Miners", "8. Informalizers", "9. Faithfulness"]
-Y0, DY, SHT = 66, 30, 26
+         "4. Harmonization", "5. Theorem provers", "6. Refactoring",
+         "7. Proof quality", "8. Miners", "9. Informalizers",
+         "10. Faithfulness", "11. Orchestration"]
+Y0, DY, SHT = 64, 27, 23
 path(f"M380,{Y0 + SHT / 2} V{Y0 + (len(steps) - 1) * DY + SHT / 2}")
 for i, t in enumerate(steps):
     y = Y0 + i * DY
@@ -57,4 +58,4 @@ text(844, 276, "already canonical", size=12, font=SANSR, anchor="start", fill="#
 arrow(f"M882,{TOP + SH} V{TOP + SH + 30} H338 V196", dash="5 3.5")
 note(610, TOP + SH + 34, "findings return to the index as training data")
 
-write_svg("overview", W, H, "Libraries send declarations to a shared index. The Flywheel tools act on it: semantic search, deduplication, canonicalization against reference definitions, harmonization, refactoring, proof quality checkers, idea miners, informalizers, and faithfulness checking, with results checked in Lean. Each library receives a bridge lemma as a pull request, a divergence report, or no change, and findings return to the index as training data.")
+write_svg("overview", W, H, "Libraries send declarations to a shared index. The Flywheel tools act on it: semantic search, deduplication, canonicalization against reference definitions, harmonization, theorem provers, refactoring, proof quality checkers, idea miners, informalizers, faithfulness checking, and orchestration, with results checked in Lean. Each library receives a bridge lemma as a pull request, a divergence report, or no change, and findings return to the index as training data.")

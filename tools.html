@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=d584aabc">
+  <link rel="stylesheet" href="style.css?v=a990afd5">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}</style></noscript>
 </head>
 <body>
@@ -108,16 +108,20 @@
   <div class="wrap">
     <div class="tool" id="harmonization"><h3><span class="n">4</span> Harmonization</h3>
       <p>Synthesizes bridge lemmas between equivalent definitions, stating any conditions or overhead the equivalence carries. Bridges are proposed to both libraries as pull requests.</p></div>
-    <div class="tool" id="refactoring"><h3><span class="n">5</span> Refactoring tools</h3>
+    <div class="tool" id="provers"><h3><span class="n">5</span> Theorem provers</h3>
+      <p>Automated provers synthesize the Lean proofs the other tools depend on: equivalences between search matches and references, the bridge lemmas of harmonization, and new results. They build on <a href="https://jprithwish.github.io/AIProver/" target="_blank" rel="noopener">AIProver</a>, an open-source prover and autoformalizer.</p></div>
+    <div class="tool" id="refactoring"><h3><span class="n">6</span> Refactoring tools</h3>
       <p>Restructure proofs and definitions while preserving what they prove: generalizing statements, extracting lemmas, and replacing local definitions with canonical ones. Every change is checked by Lean and proposed as a pull request.</p></div>
-    <div class="tool" id="quality"><h3><span class="n">6</span> Proof quality checkers</h3>
+    <div class="tool" id="quality"><h3><span class="n">7</span> Proof quality checkers</h3>
       <p>Score proofs for robustness to upstream changes, generality, size and build time, and reuse, and suggest specific improvements.</p></div>
-    <div class="tool" id="miners"><h3><span class="n">7</span> Miners</h3>
+    <div class="tool" id="miners"><h3><span class="n">8</span> Miners</h3>
       <p>Idea miners search libraries for diamonds in the rough: lemmas, constructions, and techniques that are promising but overlooked, and that may be worth generalizing, connecting to other results, or developing further.</p></div>
-    <div class="tool" id="informalizers"><h3><span class="n">8</span> Informalizers</h3>
+    <div class="tool" id="informalizers"><h3><span class="n">9</span> Informalizers</h3>
       <p>Present a formal proof in a form people can follow: an account of its argument at an abstract level, with the key ideas and steps that a written proof would give.</p></div>
-    <div class="tool" id="faithfulness"><h3><span class="n">9</span> Faithfulness checking</h3>
-      <p>Tests whether an informal statement was formalized correctly, combining back-translation, independent AI judges, and canonicalization. It builds on <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">AIProver</a>.</p></div>
+    <div class="tool" id="faithfulness"><h3><span class="n">10</span> Faithfulness checking</h3>
+      <p>Tests whether an informal statement was formalized correctly, combining back-translation, independent AI judges, and canonicalization. It builds on <a href="https://jprithwish.github.io/AIProver/" target="_blank" rel="noopener">AIProver</a>.</p></div>
+    <div class="tool" id="orchestration"><h3><span class="n">11</span> Orchestration</h3>
+      <p>Coordinates agents and tools on formalization tasks too large for a single run: it decomposes a task into lemmas, dispatches them to the provers and other tools, and assembles and checks the results.</p></div>
   </div>
 </section>
 

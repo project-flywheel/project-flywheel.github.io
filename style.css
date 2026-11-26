@@ -391,7 +391,10 @@ footer a { color: var(--muted); border-bottom-color: rgba(98, 102, 111, .3); }
 .page-head .lead { margin: 0; max-width: 760px; color: var(--ink-2); }
 
 /* home feature grid */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s2); }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+@media (max-width: 1000px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
 .feature { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); padding: var(--card-pad); }
 .feature .ic { display: inline-flex; width: 36px; height: 36px; border-radius: 10px; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-ink); margin-bottom: 12px; }
 .feature .ic svg { width: 19px; height: 19px; }
