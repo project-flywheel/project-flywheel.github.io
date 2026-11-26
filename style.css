@@ -391,7 +391,7 @@ footer a { color: var(--muted); border-bottom-color: rgba(98, 102, 111, .3); }
 .page-head .lead { margin: 0; max-width: 760px; color: var(--ink-2); }
 
 /* home feature grid */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s2); }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s2); }
 .feature { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); padding: var(--card-pad); }
 .feature .ic { display: inline-flex; width: 36px; height: 36px; border-radius: 10px; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-ink); margin-bottom: 12px; }
 .feature .ic svg { width: 19px; height: 19px; }
@@ -567,3 +567,8 @@ section .wrap > h2:only-child { margin-bottom: 0; }
 .team:has(.member.small) { grid-template-columns: repeat(auto-fill, minmax(150px, 180px)); }
 .member.small b { font-size: 16.5px; }
 .member.small span { font-size: 14px; }
+
+/* partner names on the home page */
+.partner-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 var(--s3); margin-top: var(--s2); }
+.partner-strip a, .partner-strip span { display: block; padding: 14px 0; border: 0; border-top: 1px solid var(--rule); font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); }
+.partner-strip a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }

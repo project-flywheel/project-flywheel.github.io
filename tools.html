@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=41f234de">
+  <link rel="stylesheet" href="style.css?v=d584aabc">
   <noscript><style>.reveal{opacity:1;transform:none}.steps .ctl{display:none}</style></noscript>
 </head>
 <body>
@@ -26,22 +26,24 @@
 <div class="site-header">
   <div class="wide">
     <a class="mark" href="index.html"><img src="static/logo.svg" alt="" width="26" height="26">Flywheel</a>
-    <nav class="site-nav" aria-label="Site"><a href="about.html">About</a> <a href="tools.html" aria-current="page">Tools</a> <a href="roadmap.html">Roadmap</a> <a href="partners.html">Partners</a> <a href="governance.html">Governance</a> <a href="contributing.html">Get Involved</a> <a href="resources.html">News &amp; Resources</a> <a class="gh" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></nav>
+    <nav class="site-nav" aria-label="Site"><a href="about.html">About</a> <a href="tools.html" aria-current="page">Tools</a> <a href="timeline.html">Timeline</a> <a href="partners.html">Partners</a> <a href="governance.html">Governance</a> <a href="contributing.html">Get Involved</a> <a href="resources.html">News &amp; Resources</a> <a class="gh" href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></nav>
   </div>
 </div>
 
 <header class="page-head">
   <div class="wrap">
     <h1>Tools</h1>
-    <p class="lead">Five tools share a single index of declarations drawn from all participating libraries.</p>
+    <p class="lead">The tools share a single index of declarations drawn from all participating libraries. The set will grow as the needs of participating libraries become clear.</p>
   </div>
 </header>
 <section>
   <div class="wrap">
     <div class="tool" id="search"><h3><span class="n">1</span> Semantic search</h3>
       <p>Finds definitions and theorems across libraries by content. Unlike existing Lean search engines, it indexes several libraries together, and a match is reported as equivalent only after an agent has proved the equivalence in Lean.</p></div>
-    <div class="tool" id="canonicity"><h3><span class="n">2</span> Canonicity checking</h3>
-      <p>Compares a definition with an agreed reference, taken from Mathlib or CSLib where one exists and otherwise proposed by domain experts.</p></div>
+    <div class="tool" id="deduplication"><h3><span class="n">2</span> Deduplication</h3>
+      <p>Uses search and proved equivalences to find definitions and theorems that are formalized more than once, within one library or across several, so that one version can be reused and the others bridged or retired.</p></div>
+    <div class="tool" id="canonicalization"><h3><span class="n">3</span> Canonicalization</h3>
+      <p>Compares a definition with an agreed reference, taken from Mathlib or CSLib where one exists and otherwise proposed by domain experts, and proposes the canonical form when the two diverge.</p></div>
   </div>
   <div class="wide">
     <figure class="fig fig-narrow">
@@ -100,16 +102,22 @@
 <text x="918" y="148" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="14" text-anchor="start" fill="#1A1A1A" >Bridge</text>
 <text x="918" y="164" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="14" text-anchor="start" fill="#1A1A1A" >lemma</text>
 </svg></div>
-      <figcaption><b>A canonicity check.</b> Counterexamples are sought on small instances before any proof is attempted, since an incorrect definition is cheaper to refute than to prove.</figcaption>
+      <figcaption><b>Canonicalization.</b> Counterexamples are sought on small instances before any proof is attempted, since an incorrect definition is cheaper to refute than to prove.</figcaption>
     </figure>
   </div>
   <div class="wrap">
-    <div class="tool" id="harmonization"><h3><span class="n">3</span> Harmonization</h3>
-      <p>Synthesizes bridge lemmas between equivalent definitions, stating any overhead such as a quadratic simulation. Bridges are proposed to both libraries as pull requests.</p></div>
-    <div class="tool" id="quality"><h3><span class="n">4</span> Proof quality</h3>
-      <p>Scores proofs for robustness to upstream changes, generality, size and build time, and reuse, and suggests specific improvements.</p></div>
-    <div class="tool" id="faithfulness"><h3><span class="n">5</span> Faithfulness checking</h3>
-      <p>Tests whether an informal statement was formalized correctly, combining back-translation, independent AI judges, and canonicity checks. It builds on <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">AIProver</a>.</p></div>
+    <div class="tool" id="harmonization"><h3><span class="n">4</span> Harmonization</h3>
+      <p>Synthesizes bridge lemmas between equivalent definitions, stating any conditions or overhead the equivalence carries. Bridges are proposed to both libraries as pull requests.</p></div>
+    <div class="tool" id="refactoring"><h3><span class="n">5</span> Refactoring tools</h3>
+      <p>Restructure proofs and definitions while preserving what they prove: generalizing statements, extracting lemmas, and replacing local definitions with canonical ones. Every change is checked by Lean and proposed as a pull request.</p></div>
+    <div class="tool" id="quality"><h3><span class="n">6</span> Proof quality checkers</h3>
+      <p>Score proofs for robustness to upstream changes, generality, size and build time, and reuse, and suggest specific improvements.</p></div>
+    <div class="tool" id="miners"><h3><span class="n">7</span> Miners</h3>
+      <p>Idea miners search libraries for diamonds in the rough: lemmas, constructions, and techniques that are promising but overlooked, and that may be worth generalizing, connecting to other results, or developing further.</p></div>
+    <div class="tool" id="informalizers"><h3><span class="n">8</span> Informalizers</h3>
+      <p>Present a formal proof in a form people can follow: an account of its argument at an abstract level, with the key ideas and steps that a written proof would give.</p></div>
+    <div class="tool" id="faithfulness"><h3><span class="n">9</span> Faithfulness checking</h3>
+      <p>Tests whether an informal statement was formalized correctly, combining back-translation, independent AI judges, and canonicalization. It builds on <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">AIProver</a>.</p></div>
   </div>
 </section>
 
@@ -118,7 +126,7 @@
   <div class="wide">
     <div class="cols">
       <div class="about"><h4>Flywheel</h4><p>Open-source tools for harmonizing formal libraries of mathematics and theoretical computer science in Lean.</p></div>
-      <div><h4>Initiative</h4><ul><li><a href="about.html">About</a></li><li><a href="tools.html">Tools</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="partners.html">Partners</a></li><li><a href="governance.html">Governance</a></li></ul></div>
+      <div><h4>Initiative</h4><ul><li><a href="about.html">About</a></li><li><a href="tools.html">Tools</a></li><li><a href="timeline.html">Timeline</a></li><li><a href="partners.html">Partners</a></li><li><a href="governance.html">Governance</a></li></ul></div>
       <div><h4>Build</h4><ul><li><a href="#">Code</a></li><li><a href="#">Documentation</a></li><li><a href="contributing.html">Get Involved</a></li><li><a href="#">Zulip</a></li></ul></div>
       <div><h4>Lean ecosystem</h4><ul><li><a href="https://lean-lang.org/">Lean</a></li><li><a href="https://leanprover-community.github.io/">Mathlib</a></li><li><a href="https://www.cslib.io/">CSLib</a></li><li><a href="https://reservoir.lean-lang.org/">Reservoir</a></li></ul></div>
       <div><h4>Policies</h4><ul><li><a href="#">Code of Conduct</a></li><li><a href="#">License</a></li></ul></div>

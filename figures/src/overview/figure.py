@@ -1,14 +1,15 @@
-"""How Flywheel works: libraries feed a shared index, five tools act on it,
+"""How Flywheel works: libraries feed a shared index, the tools act on it,
 results go back to each library, and findings return to the index."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from web import *  # noqa: E402,F403
 
-W, H = 1000, 372
+W, H = 1000, 402
+TOP, SH = 30, 314   # stage top and height
 
 # Libraries
-stage(16, 30, 180, 290, "Libraries", "in Lean")
+stage(16, TOP, 180, SH, "Libraries", "in Lean")
 for i, (cy, name) in enumerate(((112, "Library A"), (186, "Library B"), (260, "Library C"))):
     cylinder(58, cy, 40, 30)
     text(90, cy - 2, name, size=14, anchor="start")
@@ -16,31 +17,32 @@ for i, (cy, name) in enumerate(((112, "Library A"), (186, "Library B"), (260, "L
 block_arrow(200, 284, 176)
 text(242, 158, "declarations", size=12.5, font=SANSR)
 
-# Flywheel: index, bus, five tools, references
-stage(290, 30, 430, 290, "Flywheel", "shared tools")
+# Flywheel: index, bus, tools, references
+stage(290, TOP, 430, SH, "Flywheel", "shared tools")
 text(338, 140, "shared index", size=12.5, font=SANSR)
 database(338, 176)
 path("M355,176 H380")
-path("M380,97 V273")
-steps = [("1. Semantic search", "find matches across libraries"),
-         ("2. Canonicity checking", "compare with references"),
-         ("3. Harmonization", "prove bridge lemmas"),
-         ("4. Proof quality", "score robustness and reuse"),
-         ("5. Faithfulness", "check translations into Lean")]
-for i, (t, s) in enumerate(steps):
-    y = 78 + i * 44
-    path(f"M380,{y + 19} H394")
-    step(396, y, 200, 38, t, s)
-stack(672, 141, ".lean", s=0.8)
-text(672, 96, "reference", size=12.5, font=SANSR)
-text(672, 110, "definitions", size=12.5, font=SANSR)
-arrow("M650,141 H600")
-gate(604, 185, "checked in Lean")
+steps = ["1. Semantic search", "2. Deduplication", "3. Canonicalization",
+         "4. Harmonization", "5. Refactoring", "6. Proof quality",
+         "7. Miners", "8. Informalizers", "9. Faithfulness"]
+Y0, DY, SHT = 66, 30, 26
+path(f"M380,{Y0 + SHT / 2} V{Y0 + (len(steps) - 1) * DY + SHT / 2}")
+for i, t in enumerate(steps):
+    y = Y0 + i * DY
+    path(f"M380,{y + SHT / 2} H394")
+    step(396, y, 200, SHT, t, "")
+CANON_Y = Y0 + 2 * DY + SHT / 2      # row of canonicalization
+HARM_Y = Y0 + 3 * DY + SHT / 2       # row of harmonization
+stack(672, CANON_Y, ".lean", s=0.8)
+text(672, CANON_Y - 45, "reference", size=12.5, font=SANSR)
+text(672, CANON_Y - 31, "definitions", size=12.5, font=SANSR)
+arrow(f"M650,{CANON_Y} H600")
+gate(604, HARM_Y + 6, "checked in Lean")
 
 # Results
 block_arrow(724, 776, 176)
 text(750, 158, "results", size=12.5, font=SANSR)
-stage(780, 30, 204, 290, "Results", "per library")
+stage(780, TOP, 204, SH, "Results", "per library")
 doc(816, 104, ".lean", s=1.0, medal=True)
 text(844, 102, "Bridge lemma", size=14, anchor="start")
 text(844, 118, "pull request", size=12, font=SANSR, anchor="start", fill="#3A3A3A")
@@ -52,7 +54,7 @@ text(844, 260, "No change", size=14, anchor="start")
 text(844, 276, "already canonical", size=12, font=SANSR, anchor="start", fill="#3A3A3A")
 
 # Feedback into the index
-arrow("M882,320 V350 H338 V196", dash="5 3.5")
-note(610, 354, "findings return to the index as training data")
+arrow(f"M882,{TOP + SH} V{TOP + SH + 30} H338 V196", dash="5 3.5")
+note(610, TOP + SH + 34, "findings return to the index as training data")
 
-write_svg("overview", W, H, "Libraries send declarations to a shared index. Five Flywheel tools act on it: semantic search, canonicity checking against reference definitions, harmonization, proof quality, and faithfulness checking, with results checked in Lean. Each library receives a bridge lemma as a pull request, a divergence report, or no change, and findings return to the index as training data.")
+write_svg("overview", W, H, "Libraries send declarations to a shared index. The Flywheel tools act on it: semantic search, deduplication, canonicalization against reference definitions, harmonization, refactoring, proof quality checkers, idea miners, informalizers, and faithfulness checking, with results checked in Lean. Each library receives a bridge lemma as a pull request, a divergence report, or no change, and findings return to the index as training data.")
