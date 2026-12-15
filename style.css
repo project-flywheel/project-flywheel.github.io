@@ -575,3 +575,9 @@ section .wrap > h2:only-child { margin-bottom: 0; }
 .partner-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 var(--s3); margin-top: var(--s2); }
 .partner-strip a, .partner-strip span { display: block; padding: 14px 0; border: 0; border-top: 1px solid var(--rule); font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); }
 .partner-strip a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* related-project links in the top bar */
+.site-nav .sep { width: 1px; height: 18px; background: var(--rule); margin: 0 6px; flex: none; }
+.site-nav a.ext { display: inline-flex; align-items: center; gap: 3px; }
+.site-nav a.ext span { color: var(--muted); font-size: 12px; }
+.collab { font-family: var(--sans); font-size: 15px; color: var(--ink-2); margin: 0 0 var(--s3); }
