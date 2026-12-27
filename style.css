@@ -560,7 +560,8 @@ section .wrap > h2:only-child { margin-bottom: 0; }
 .timeline span { display: block; font-family: var(--sans); font-size: 14px; color: var(--muted); }
 .timeline p { font-family: var(--sans); font-size: 15px; color: var(--ink-2); margin: 6px 0 0; }
 @media (max-width: 760px) { .timeline { grid-template-columns: 1fr 1fr; } }
-.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 240px)); gap: var(--s3); margin-top: var(--s3); }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3) var(--s2); margin-top: var(--s3); }
+@media (max-width: 720px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .member { display: block; color: var(--ink); border: 0; }
 .member img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(15%); border: 1px solid var(--rule); }
 .member:hover img { filter: none; }
